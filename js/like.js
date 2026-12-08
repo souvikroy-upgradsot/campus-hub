@@ -22,3 +22,36 @@
 
 // Write your code below this line
 
+
+const likeBtn = document.querySelector("#likeBtn");
+const likeCount = document.querySelector("#likeCount");
+
+let likes = 0;
+let liked = false;
+
+likeBtn.addEventListener("click", function () {
+
+    if (liked === false) {
+        likes++;
+        likeBtn.classList.add("liked");
+        likeBtn.textContent = "\u2665 Liked";
+
+    } else {
+        likes--;
+        likeBtn.classList.remove("liked");
+        likeBtn.textContent = "♡ Like";
+    }
+
+    liked = !liked;
+
+    likeCount.textContent = likes;
+});
+
+// Bonus: Double click on poster to like
+const poster = document.querySelector(".poster");
+
+poster.addEventListener("dblclick", function () {
+    if (liked === false) {
+        likeBtn.click();
+    }
+});
