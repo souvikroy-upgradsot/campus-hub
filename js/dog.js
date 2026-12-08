@@ -25,3 +25,48 @@
 
 // Write your code below this line
 
+
+const dogBtn = document.querySelector("#dogBtn");
+const dogImg = document.querySelector("#dogImg");
+const dogStatus = document.querySelector("#dogStatus");
+
+async function loadDog() {
+    // Show loading message
+    dogStatus.textContent = "Loading...";
+    dogStatus.classList.remove("error");
+
+    // Disable button
+    dogBtn.disabled = true;
+
+    try {
+        const response = await fetch(
+            "https://dog.ceo/api/breeds/image/random"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch dog image");
+        }
+
+        const data = await response.json();
+
+        // Display dog image
+        dogImg.src = data.message;
+        dogImg.alt = "A random dog";
+
+        // Clear status
+        dogStatus.textContent = "";
+
+    } catch (error) {
+        dogStatus.textContent =
+            "Could not load a dog. Try again.";
+
+        dogStatus.classList.add("error");
+
+    } finally {
+        // Enable button again
+        dogBtn.disabled = false;
+    }
+}
+
+// Button click event
+dogBtn.addEventListener("click", loadDog);
