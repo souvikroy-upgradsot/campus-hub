@@ -28,3 +28,61 @@
 
 // Write your code below this line
 
+
+const userBtn = document.querySelector("#userBtn");
+const userImg = document.querySelector("#userImg");
+
+const userName = document.querySelector("#userName");
+const userEmail = document.querySelector("#userEmail");
+const userLocation = document.querySelector("#userLocation");
+
+const userStatus = document.querySelector("#userStatus");
+
+async function loadRandomUser() {
+    // Show loading message
+    userStatus.textContent = "Loading...";
+    userStatus.classList.remove("error");
+
+    // Disable button
+    userBtn.disabled = true;
+
+    try {
+        const response = await fetch("https://randomuser.me/api/");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch user");
+        }
+
+        const data = await response.json();
+
+        const person = data.results[0];
+
+        // Display user information
+        userImg.src = person.picture.large;
+
+        userName.textContent =
+            person.name.first + " " + person.name.last;
+
+        userEmail.textContent = person.email;
+
+        userLocation.textContent =
+            person.location.city + ", " + person.location.country;
+
+        // Clear loading message
+        userStatus.textContent = "";
+
+    } catch (error) {
+        userStatus.textContent =
+            "Could not load a student. Try again.";
+
+        userStatus.classList.add("error");
+
+    } finally {
+        // Enable button again
+        userBtn.disabled = false;
+    }
+}
+
+// Button click event
+userBtn.addEventListener("click", loadRandomUser);
+
