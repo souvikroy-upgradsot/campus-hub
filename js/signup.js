@@ -28,3 +28,68 @@
 
 // Write your code below this line
 
+
+const signupForm = document.querySelector("#signupForm");
+
+const signupName = document.querySelector("#signupName");
+const signupEmail = document.querySelector("#signupEmail");
+const signupPassword = document.querySelector("#signupPassword");
+
+const nameError = document.querySelector("#nameError");
+const emailError = document.querySelector("#emailError");
+const passwordError = document.querySelector("#passwordError");
+
+const signupSuccess = document.querySelector("#signupSuccess");
+
+signupForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    // Get input values
+    const name = signupName.value.trim();
+    const email = signupEmail.value.trim();
+    const password = signupPassword.value;
+
+    let isValid = true;
+
+    // Name validation
+    if (name === "") {
+        nameError.textContent = "Name is required";
+        signupName.classList.add("input-error");
+        isValid = false;
+    } else {
+        nameError.textContent = "";
+        signupName.classList.remove("input-error");
+    }
+
+    // Email validation
+    if (!email.includes("@") || !email.includes(".")) {
+        emailError.textContent = "Enter a valid email";
+        signupEmail.classList.add("input-error");
+        isValid = false;
+    } else {
+        emailError.textContent = "";
+        signupEmail.classList.remove("input-error");
+    }
+
+    // Password validation
+    if (password.length < 8) {
+        passwordError.textContent =
+            "Password must be at least 8 characters";
+
+        signupPassword.classList.add("input-error");
+        isValid = false;
+    } else {
+        passwordError.textContent = "";
+        signupPassword.classList.remove("input-error");
+    }
+
+    // Success message
+    if (isValid) {
+        signupSuccess.textContent =
+            `Welcome to the Coding Club, ${name}!`;
+
+        signupForm.reset();
+    } else {
+        signupSuccess.textContent = "";
+    }
+});
