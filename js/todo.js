@@ -31,3 +31,73 @@
 
 // Write your code below this line
 
+
+const todoForm = document.querySelector("#todoForm");
+const todoInput = document.querySelector("#todoInput");
+const todoList = document.querySelector("#todoList");
+const todoError = document.querySelector("#todoError");
+const todoCount = document.querySelector("#todoCount");
+
+// Update remaining items count
+function updateCount() {
+    const items = todoList.querySelectorAll("li");
+
+    let count = 0;
+
+    items.forEach(function (item) {
+        if (!item.classList.contains("done")) {
+            count++;
+        }
+    });
+
+    todoCount.textContent = count;
+}
+
+// Form submit event
+todoForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const itemText = todoInput.value.trim();
+
+    // Check empty input
+    if (itemText === "") {
+        todoError.textContent = "Please type an item";
+        return;
+    }
+
+    todoError.textContent = "";
+
+    // Create elements
+    const li = document.createElement("li");
+
+    const span = document.createElement("span");
+    span.textContent = itemText;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+
+    // Append elements
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
+
+    todoList.appendChild(li);
+
+    // Toggle done class
+    span.addEventListener("click", function () {
+        li.classList.toggle("done");
+        updateCount();
+    });
+
+    // Delete item
+    deleteBtn.addEventListener("click", function () {
+        li.remove();
+        updateCount();
+    });
+
+    // Clear input
+    todoInput.value = "";
+
+    // Update count
+    updateCount();
+});
+
