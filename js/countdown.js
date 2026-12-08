@@ -26,3 +26,41 @@
 
 // Write your code below this line
 
+
+const festDate = new Date("2027-02-14T09:00:00");
+
+const daysElement = document.querySelector("#days");
+const hoursElement = document.querySelector("#hours");
+const minutesElement = document.querySelector("#minutes");
+const secondsElement = document.querySelector("#seconds");
+const countdownMsg = document.querySelector("#countdownMsg");
+
+function updateCountdown() {
+    const diff = festDate - new Date();
+
+    if (diff <= 0) {
+        daysElement.textContent = "00";
+        hoursElement.textContent = "00";
+        minutesElement.textContent = "00";
+        secondsElement.textContent = "00";
+
+        countdownMsg.textContent = "Tech Fest has started!";
+
+        clearInterval(countdownInterval);
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+    const minutes = Math.floor(diff / (1000 * 60)) % 60;
+    const seconds = Math.floor(diff / 1000) % 60;
+
+    daysElement.textContent = String(days).padStart(2, "0");
+    hoursElement.textContent = String(hours).padStart(2, "0");
+    minutesElement.textContent = String(minutes).padStart(2, "0");
+    secondsElement.textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+
+const countdownInterval = setInterval(updateCountdown, 1000);
