@@ -26,3 +26,47 @@
 
 // Write your code below this line
 
+
+const quoteBtn = document.querySelector("#quoteBtn");
+const quoteText = document.querySelector("#quoteText");
+const quoteAuthor = document.querySelector("#quoteAuthor");
+const quoteStatus = document.querySelector("#quoteStatus");
+
+async function loadQuote() {
+    // Loading message
+    quoteStatus.textContent = "Loading...";
+    quoteStatus.classList.remove("error");
+
+    // Disable button
+    quoteBtn.disabled = true;
+
+    try {
+        const response = await fetch("https://dummyjson.com/quotes/random");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch quote");
+        }
+
+        const data = await response.json();
+
+        // Display quote and author
+        quoteText.textContent = data.quote;
+        quoteAuthor.textContent = data.author;
+
+        // Clear status
+        quoteStatus.textContent = "";
+
+    } catch (error) {
+        quoteStatus.textContent =
+            "Could not load a quote. Try again.";
+
+        quoteStatus.classList.add("error");
+
+    } finally {
+        // Enable button again
+        quoteBtn.disabled = false;
+    }
+}
+
+// Button click event
+quoteBtn.addEventListener("click", loadQuote);
